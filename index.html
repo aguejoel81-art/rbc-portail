@@ -244,8 +244,8 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 </div>
 
 <div id="demoMail" class="demo-mail hidden" role="status">
-  <header><div class="mark">RBC</div><div><b>Royal Bank ofamp; Canada</b><small>De : <span id="mailFrom"></span><br>À : <span id="mailTo"></span></small></div><button id="mailClose" class="x" type="button" aria-label="Fermer">×</button></header>
-  <p>Votre code de connexion, valable 02 minutes :</p>
+  <header><div class="mark">RBC</div><div><b>Royal Bank of; Canada</b><small>De : <span id="mailFrom"></span><br>À : <span id="mailTo"></span></small></div><button id="mailClose" class="x" type="button" aria-label="Fermer">×</button></header>
+  <p>Votre code de connexion, valable 10 minutes :</p>
   <div id="mailCode" class="code">000 000</div>
   <p style="font-size:12px">Saisissez ce code sur la page de connexion pour accéder à votre espace.</p>
 </div>
@@ -254,14 +254,14 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
   <div class="modal">
     <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg></i>
     <h3 id="modalTitle">Fonctionnalité bientôt disponible</h3>
-    <p>Rapprochez-vous de la direction de Royal Bank ofamp; Canada (RBC) pour finaliser votre inscription et activer cette fonctionnalité.</p>
+    <p>Rapprochez-vous de la direction de Royal Bank of; Canada (RBC) pour finaliser votre inscription et activer cette fonctionnalité.</p>
     <button id="closeModal" class="btn" type="button">Compris</button>
   </div>
 </div>
 
 <script>
 // ===== CONFIGURATION DE LA DÉMO =====
-const CODE_VALIDITY = 10 * 60 * 1000; // durée de validité du code (02 minutes)
+const CODE_VALIDITY = 10 * 60 * 1000; // durée de validité du code (10 minutes)
 const MAIL_SENDER = 'no-reply@rbc.ca'; // expéditeur affiché dans l'e-mail de démonstration
 const SHOW_DEMO_EMAIL = true;      // affiche un faux e-mail avec le code (pratique pour présenter)
 const RESEND_DELAY = 30;           // secondes avant de pouvoir renvoyer le code
@@ -384,7 +384,6 @@ function openDashboard(emp){
   current=emp; showingAll=false;
   const total=emp.tx.reduce((s,t)=>s+(t.type==='credit'?t.pts:-t.pts),0);
   $('employeeName').textContent=emp.name; $('cardEmployeeName').textContent=emp.name;
-  $('registrationNumber').textContent=emp.registration;
   $('totalPoints').textContent=total.toLocaleString('fr-FR');
   renderTx(); view('dashboardView');
 }
