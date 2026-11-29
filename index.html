@@ -317,7 +317,17 @@ $('otpCode').addEventListener('input',()=>{
   $('otpCode').classList.remove('err');
   if(currentCode&&norm(getCode()).length>=norm(currentCode).length) $('otpForm').requestSubmit();
 });
+function calculateTotal(transactions) {
+  return transactions.reduce((total, tx) => {
+    const amount = Number(tx.pts) || 0;
 
+    return total + (
+      tx.type === 'credit'
+        ? amount
+        : -amount
+    );
+  }, 0);
+}
 function startCooldown(){
   clearInterval(timer);
   let left=RESEND_DELAY; const btn=$('resendBtn'); btn.disabled=true;
