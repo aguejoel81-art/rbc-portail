@@ -392,8 +392,7 @@ $('backToLogin').addEventListener('click',()=>{ clearInterval(timer); resetCode(
 /* ---------- Tableau de bord ---------- */
 function openDashboard(emp){
   current=emp; showingAll=false;
-  const total=emp.tx.reduce((s,t)=>s+(t.type==='credit'?t.pts:-t.pts),0);
-  $('employeeName').textContent=emp.name; $('cardEmployeeName').textContent=emp.name;
+const total = calculateTotal(emp.tx);  $('employeeName').textContent=emp.name; $('cardEmployeeName').textContent=emp.name;
   $('totalPoints').textContent=total.toLocaleString('fr-FR');
   renderTx(); view('dashboardView');
 }
