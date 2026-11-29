@@ -424,10 +424,24 @@ function renderTx(){
     return `<article class="tx"><div class="tx-ico ${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ico}</svg></div>
       <div class="tx-body"><div class="tx-title">${esc(tx.reason)}</div>
       <div class="tx-sub">${esc((c?'De ':'Par ')+tx.from)} · ${esc(fmtDate(tx.date))}</div></div>
-      <div class="tx-pts ${t}">${c?'+':'−'}${tx.pts.toLocaleString('fr-FR')} pts</div></article>`;
+      <div class="tx-pts ${t}">${c?'+':'−'}${(Number(tx.CAD ?? tx.pts ?? 0)).toLocaleString('fr-FR')} pts</div></article>`;
   }).join('');
 }
 $('seeAllBtn').addEventListener('click',()=>{ showingAll=!showingAll; renderTx(); });
+  function renderTransaction(tx) {
+  const isCAD = tx.CAD !== undefined;
+  const amount = Number(isCAD ? tx.CAD : tx.pts) || 0;
+  const currency = isCAD ? 'CAD' : 'PTS';
+  const sender = tx.from || 'Compte de démonstration';
+  const sign = tx.type === 'credit' ? '+' : '−';
+
+  return {
+    amount: sign + amount.toLocaleString('fr-FR'),
+    currency,
+    sender,
+    reason: tx.reason || 'Transaction de démonstration'
+  };
+}
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>$('modalBackdrop').classList.remove('hidden')));
 const closeModal=()=>$('modalBackdrop').classList.add('hidden');
 $('closeModal').addEventListener('click',closeModal);
