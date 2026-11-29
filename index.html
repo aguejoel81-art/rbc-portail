@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0e2442" />
-<meta name="description" content="Portail employé Global Art & School — consultation des points et de leur historique." />
-<title>GBS — Espace employé</title>
+<meta name="description" content="Portail client — Se connecter à mon compte." />
+<title>GBS — Espace client</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -150,10 +150,10 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
   <aside class="auth-side">
     <div class="brand"><div class="mark">GBS</div><div><b>Global Art &amp; School</b><small>Espace employé</small></div></div>
     <div class="side-copy">
-      <h2>Vos points, votre historique, en toute sécurité.</h2>
+      <h2>Vos transactions, votre historique, en toute sécurité.</h2>
       <p>Connectez-vous avec un code à usage unique envoyé sur votre e-mail professionnel. Aucun mot de passe à retenir.</p>
     </div>
-    <div class="side-note">© Global Art &amp; School</div>
+    <div class="side-note">© Royal Bank of &amp; Canada</div>
   </aside>
 
   <main class="auth-main">
@@ -194,21 +194,21 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 <!-- ============ TABLEAU DE BORD ============ -->
 <div id="dashboardView" class="hidden">
   <header class="topbar"><div class="topbar-in">
-    <div class="brand"><div class="mark">GBS</div><div><b>Global Art &amp; School</b><small>Espace employé</small></div></div>
+    <div class="brand"><div class="mark">GBS</div><div><b>Royal Bank of &amp; Canada</b><small>Espace client</small></div></div>
     <button id="logoutBtn" class="logout" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Déconnexion</span>
     </button>
   </div></header>
 
   <main class="wrap">
-    <div class="greet"><span>Bonjour,</span><h1 id="employeeName">Employé GBS</h1></div>
+    <div class="greet"><span>Bonjour,</span><h1 id="employeeName">Cher Client</h1></div>
 
     <div class="grid">
-      <article class="ecard" aria-label="Solde de points">
-        <div class="ecard-top"><div class="chip" aria-hidden="true"></div><span>Carte employé GBS</span></div>
+      <article class="ecard" aria-label="Mon solde">
+        <div class="ecard-top"><div class="chip" aria-hidden="true"></div><span>Carte client RBC</span></div>
         <div>
-          <div class="pts-label">Solde de points</div>
-          <div class="pts"><span id="totalPoints">—</span><small>PTS</small></div>
+          <div class="pts-label">TOTZL BALANCE</div>
+          <div class="pts"><span id="soldetotal">—</span><small>PTS</small></div>
         </div>
         <div class="ecard-foot">
           <div><small>Titulaire</small><b id="cardEmployeeName">—</b></div>
