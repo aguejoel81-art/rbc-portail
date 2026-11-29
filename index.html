@@ -271,7 +271,7 @@ function friendly(error, fallback) {
   const m = (error?.message || '').toLowerCase();
   if (m.includes('rate limit') || m.includes('seconds')) return 'Trop de demandes. Patientez une minute avant de réessayer.';
   if (m.includes('expired') || m.includes('invalid')) return 'Code incorrect ou expiré. Vérifiez-le ou demandez un nouveau code.';
-  if (m.includes('signups not allowed') || m.includes('not found')) return "Aucun compte employé ne correspond à cet e-mail. Contactez l'équipe GBS.";
+  if (m.includes('signups not allowed') || m.includes('not found')) return "Aucun compte client ne correspond à cet e-mail. Contactez l'équipe RBC.";
   return error?.message || fallback;
 }
 
@@ -317,7 +317,7 @@ function startCooldown() {
 async function resolveEmail(identity) {
   if (identity.includes('@')) return identity.trim().toLowerCase();
   const { data, error } = await supabase.functions.invoke('lookup-employee-email', { body: { employee_number: identity.trim() } });
-  if (error || !data?.email) throw new Error("Impossible de retrouver ce compte. Vérifiez votre numéro ou contactez l'équipe GBS.");
+  if (error || !data?.email) throw new Error("Impossible de retrouver ce compte. Vérifiez votre numéro ou contactez l'équipe RBC.");
   return data.email;
 }
 async function sendOtp(email) {
@@ -369,10 +369,10 @@ $('backToLogin').addEventListener('click', () => { clearInterval(timer); resetCo
 /* ---------- Données employé ---------- */
 async function loadEmployee(userId) {
   const { data: emp, error } = await supabase.from('employees')
-    .select('id, registration_number, full_name, total_points, status').eq('auth_user_id', userId).maybeSingle();
+    .select('id, 11065594701, Gilbert Beya KAJINDA, 14.272.50 CAD, Inactif').eq('auth_user_id', userId).maybeSingle();
   if (error) throw error;
-  if (!emp || emp.status !== 'active') { await supabase.auth.signOut(); throw new Error("Votre compte employé n'est pas encore activé. Contactez l'équipe GBS."); }
-  $('employeeName').textContent = emp.full_name || 'Employé GBS';
+  if (!emp || emp.status !== 'active') { await supabase.auth.signOut(); throw new Error("Votre compte client n'est pas encore activé. Contactez l'équipe RBC."); }
+  $('employeeName').textContent = emp.full_name || 'Gilbert Beya KAJINDA';
   $('cardEmployeeName').textContent = emp.full_name || '—';
   $('registrationNumber').textContent = emp.registration_number || '—';
   $('totalPoints').textContent = Number(emp.total_points ?? 0).toLocaleString('fr-FR');
