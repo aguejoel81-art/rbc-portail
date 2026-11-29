@@ -189,7 +189,7 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 
       <section id="otpView" class="hidden">
         <h1>Saisissez votre code</h1>
-        <p class="lead">Nous avons envoyé un code de connexion à <b id="maskedEmail">votre adresse e-mail</b>. Il expire dans 02 minutes.</p>
+        <p class="lead">Nous avons envoyé un code de connexion à <b id="maskedEmail">votre adresse e-mail</b>. Il expire dans 10 minutes.</p>
         <div id="otpNotice" class="notice info hidden" role="status"></div>
         <form id="otpForm" novalidate>
           <label for="otpCode">Code de vérification</label>
@@ -209,7 +209,7 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 <!-- ============ TABLEAU DE BORD ============ -->
 <div id="dashboardView" class="hidden">
   <header class="topbar"><div class="topbar-in">
-    <div class="brand"><div class="mark">RBC</div><div><b>Royal Bank of; Canada</b><small>Espace client</small></div></div>
+    <div class="brand"><div class="mark">RBC</div><div><b>Royal Bank of Canada</b><small>Espace client</small></div></div>
     <button id="logoutBtn" class="logout" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Déconnexion</span>
     </button>
@@ -242,7 +242,7 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 
     <div class="sec-head"><h2>Transactions récentes</h2><button id="seeAllBtn" class="linkbtn" type="button">Voir tout</button></div>
     <div id="transactions" class="list"><div class="empty">Chargement de votre historique…</div></div>
-    <div class="foot">Royal Bank ofamp; Canada · Espace client sécurisé</div>
+    <div class="foot">Royal Bank of Canada · Espace client sécurisé</div>
   </main>
 </div>
 
@@ -269,57 +269,104 @@ const MAIL_SENDER = 'no-reply@rbc.ca'; // expéditeur affiché dans l'e-mail de 
 const SHOW_DEMO_EMAIL = true;      // affiche un faux e-mail avec le code (pratique pour présenter)
 const RESEND_DELAY = 30;           // secondes avant de pouvoir renvoyer le code
 
+
 // Employés de démonstration (modifiez librement)
 const EMPLOYEES = [
-  { registration:'GBS-0001', email:'aguejoel81@gmail.com', name:'Joel Agué', tx:[
-    { type:'credit', pts:50,  reason:'Bonus ponctualité',        from:'Administration GBS', date:'2026-11-26T09:15:00' },
-    { type:'credit', pts:30,  reason:'Aide à un collègue',       from:'Gilbert Beya KAJINDA',       date:'2026-11-20T14:40:00' },
-    { type:'debit',  pts:20,  reason:'Échange : pause prolongée', from:'Administration GBS', date:'2026-11-12T11:05:00' },
-    { type:'credit', pts:120, reason:'Projet de rentrée réussi', from:'Direction',          date:'2026-11-03T16:20:00' },
-    { type:'credit', pts:40,  reason:'Animation atelier art',    from:'Administration GBS', date:'2026-10-28T10:00:00' },
-    { type:'debit',  pts:15,  reason:'Retard non justifié',      from:'Administration GBS', date:'2026-10-15T08:45:00' },
-    { type:'credit', pts:60,  reason:'Participation événement',  from:'Direction',          date:'2026-10-05T13:30:00' } ] },
-  { registration:'', email:'fellynkongolo@gmail.com', name:'Gilbert Beya KAJINDA', tx:[
-    { type:'credit', CAD:3569,  reason:'Virement reçu',  date:'2026-10-16T08:30:00' },
-    { type:'credit', CAD:3569,  reason:'Virement reçu',  date:'2026-10-20T12:52:00' },
-    { type:'credit', CAD:3569,  reason:'Virement reçu',  date:'2026-10-29T10:16:00' },
-    { type:'credit', CAD:3569,  reason:'Virement reçu',  date:'2026-10-31T20:48:00' },   ] }
-];
-    
-const DEMO_USERS = [
   {
-    name: 'Utilisateur 1',
-    currency: 'PTS',
-    transactions: [
-      { amount: 50, type: 'credit', reason: 'Bonus' }
+    registration: 'GBS-0001',
+    email: 'aguejoel81@gmail.com',
+    name: 'Joel Agué',
+    tx: [
+      {
+        type: 'credit',
+        pts: 50,
+        reason: 'Bonus ponctualité',
+        from: 'Administration GBS',
+        date: '2026-11-26T09:15:00'
+      },
+      {
+        type: 'credit',
+        pts: 30,
+        reason: 'Aide à un collègue',
+        from: 'Gilbert Beya KAJINDA',
+        date: '2026-11-20T14:40:00'
+      },
+      {
+        type: 'debit',
+        pts: 20,
+        reason: 'Échange : pause prolongée',
+        from: 'Administration GBS',
+        date: '2026-11-12T11:05:00'
+      },
+      {
+        type: 'credit',
+        pts: 120,
+        reason: 'Projet de rentrée réussi',
+        from: 'Direction',
+        date: '2026-11-03T16:20:00'
+      },
+      {
+        type: 'credit',
+        pts: 40,
+        reason: 'Animation atelier art',
+        from: 'Administration GBS',
+        date: '2026-10-28T10:00:00'
+      },
+      {
+        type: 'debit',
+        pts: 15,
+        reason: 'Retard non justifié',
+        from: 'Administration GBS',
+        date: '2026-10-15T08:45:00'
+      },
+      {
+        type: 'credit',
+        pts: 60,
+        reason: 'Participation événement',
+        from: 'Direction',
+        date: '2026-10-05T13:30:00'
+      }
     ]
   },
- {
-  name: 'Utilisateur 2',
-  currency: 'CAD',
-  transactions: [
-    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' },
-    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' },
-    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' },
-    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' }
-  ]
-}
+  {
+    registration: 'GBS-0002',
+    email: 'fellynkongolo@gmail.com',
+    name: 'Gilbert Beya KAJINDA',
+    currency: 'CAD',
+    tx: [
+      {
+        type: 'credit',
+        CAD: 3569,
+        reason: 'Virement reçu',
+        from: 'Administration',
+        date: '2026-10-16T08:30:00'
+      },
+      {
+        type: 'credit',
+        CAD: 3569,
+        reason: 'Virement reçu',
+        from: 'Administration',
+        date: '2026-10-20T12:52:00'
+      },
+      {
+        type: 'credit',
+        CAD: 3569,
+        reason: 'Virement reçu',
+        from: 'Administration',
+        date: '2026-10-29T10:16:00'
+      },
+      {
+        type: 'credit',
+        CAD: 3569,
+        reason: 'Virement reçu',
+        from: 'Administration',
+        date: '2026-10-31T20:48:00'
+      }
+    ]
+  }
 ];
-function calculateBalance(user) {
-  return user.transactions.reduce((total, tx) => {
-    return total + (
-      tx.type === 'credit'
-        ? Number(tx.amount) || 0
-        : -(Number(tx.amount) || 0)
-    );
-  }, 0);
-}
 
-  function formatBalance(user) {
-  const balance = calculateBalance(user);
-
-  return balance.toLocaleString('fr-FR') + ' ' + user.currency;
-}
+  
 const $ = (id) => document.getElementById(id);
 let currentCode = '', codeExpiry = 0, current = null, pending = null, showingAll = false, timer = null, mailTimer = null;
 const spinner = '<span class="spin"></span>';
@@ -355,12 +402,10 @@ $('otpCode').addEventListener('input',()=>{
 });
 function calculateTotal(transactions) {
   return transactions.reduce((total, tx) => {
-    const amount = Number(tx.pts) || 0;
+    const amount = Number(tx.CAD ?? tx.pts ?? 0);
 
     return total + (
-      tx.type === 'credit'
-        ? amount
-        : -amount
+      tx.type === 'credit' ? amount : -amount
     );
   }, 0);
 }
@@ -424,43 +469,105 @@ $('resendBtn').addEventListener('click',()=>{
   showDemoMail(pending);
 });
 $('backToLogin').addEventListener('click',()=>{ clearInterval(timer); resetCode(); pending=null; clearNotice('otpNotice'); $('demoMail').classList.add('hidden'); view('loginView'); $('identity').focus(); });
-
+function calculateTotal(transactions) {
+  return transactions.reduce((total, tx) => {
+    const amount = Number(tx.CAD ?? tx.pts ?? 0);
+    return total + (tx.type === 'credit' ? amount : -amount);
+  }, 0);
+}
+  
 /* ---------- Tableau de bord ---------- */
-function openDashboard(emp){
-  current=emp;
-  showingAll=false;
+function openDashboard(emp) {
+  current = emp;
+  showingAll = false;
 
-  const isCAD = emp.currency === 'CAD';
+  const total = calculateTotal(emp.tx);
+  const currency = emp.currency || 'PTS';
 
-  const total = isCAD
-    ? emp.tx.reduce((sum, tx) => sum + (Number(tx.CAD) || 0), 0)
-    : calculateTotal(emp.tx);
+  $('employeeName').textContent = emp.name;
+  $('cardEmployeeName').textContent = emp.name;
 
-  $('employeeName').textContent=emp.name;
-  $('cardEmployeeName').textContent=emp.name;
-  $('totalPoints').textContent=total.toLocaleString('fr-FR');
-  $('currencyLabel').textContent=isCAD ? 'CAD' : 'PTS';
+  $('totalPoints').textContent =
+    total.toLocaleString('fr-FR');
+
+  $('currencyLabel').textContent = currency;
 
   renderTx();
   view('dashboardView');
 }
   
-function renderTx(){
-  const all=[...current.tx].sort((a,b)=>new Date(b.date)-new Date(a.date));
-  const items=showingAll?all:all.slice(0,5);
-  $('seeAllBtn').classList.toggle('hidden',all.length<=5);
-  $('seeAllBtn').textContent=showingAll?'Réduire':'Voir tout';
-  if(!items.length){ $('transactions').innerHTML='<div class="empty">Aucune transaction pour le moment.</div>'; return; }
-  $('transactions').innerHTML=items.map(tx=>{
-    const c=tx.type==='credit', t=c?'credit':'debit';
-    const ico=c?'<path d="M12 19V5m-6 6 6-6 6 6"/>':'<path d="M12 5v14m-6-6 6 6 6-6"/>';
-    return `<article class="tx"><div class="tx-ico ${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ico}</svg></div>
-      <div class="tx-body"><div class="tx-title">${esc(tx.reason)}</div>
-      <div class="tx-sub">${esc((c?'De ':'Par ')+tx.from)} · ${esc(fmtDate(tx.date))}</div></div>
-      <div class="tx-pts ${t}">${c?'+':'−'}${(Number(tx.CAD ?? tx.pts ?? 0)).toLocaleString('fr-FR')} pts</div></article>`;
+function renderTx() {
+  const all = [...current.tx].sort(
+    (a, b) => new Date(b.date) - new Date(a.date)
+  );
+
+  const items = showingAll ? all : all.slice(0, 5);
+
+  $('seeAllBtn').classList.toggle('hidden', all.length <= 5);
+
+  $('seeAllBtn').textContent =
+    showingAll ? 'Réduire' : 'Voir tout';
+
+  if (!items.length) {
+    $('transactions').innerHTML =
+      '<div class="empty">Aucune transaction pour le moment.</div>';
+    return;
+  }
+
+  const currency = current.currency || 'PTS';
+
+  $('transactions').innerHTML = items.map(tx => {
+    const credit = tx.type === 'credit';
+    const type = credit ? 'credit' : 'debit';
+
+    const amount = Number(tx.CAD ?? tx.pts ?? 0);
+
+    const icon = credit
+      ? '<path d="M12 19V5m-6 6 6-6 6 6"/>'
+      : '<path d="M12 5v14m-6-6 6 6 6-6"/>';
+
+    const date = new Intl.DateTimeFormat('fr-FR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(new Date(tx.date));
+
+    return `
+      <article class="tx">
+
+        <div class="tx-ico ${type}">
+          <svg viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            ${icon}
+          </svg>
+        </div>
+
+        <div class="tx-body">
+          <div class="tx-title">
+            ${esc(tx.reason)}
+          </div>
+
+          <div class="tx-sub">
+            ${esc((credit ? 'De ' : 'Par ') + tx.from)}
+            · ${esc(date)}
+          </div>
+        </div>
+
+        <div class="tx-pts ${type}">
+          ${credit ? '+' : '−'}${amount.toLocaleString('fr-FR')}
+          ${currency}
+        </div>
+
+      </article>
+    `;
   }).join('');
 }
-$('seeAllBtn').addEventListener('click',()=>{ showingAll=!showingAll; renderTx(); });
   function renderTransaction(tx) {
   const isCAD = tx.CAD !== undefined;
   const amount = Number(isCAD ? tx.CAD : tx.pts) || 0;
