@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0e2442" />
-<meta name="description" content="Portail employé Global Art & School — consultation des points et de leur historique." />
-<title>GBS — Espace employé</title>
+<meta name="description" content="Portail client Royal Bank of Canada — Se connecter à mon compte." />
+<title>GBS — Espace client</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -163,17 +163,17 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 <!-- ============ CONNEXION / OTP ============ -->
 <div id="authView" class="auth">
   <aside class="auth-side">
-    <div class="brand"><div class="mark">GBS</div><div><b>Global Art &amp; School</b><small>Espace employé</small></div></div>
+    <div class="brand"><div class="mark">RBC</div><div><b>Royal Bank ofamp; Canada</b><small>Espace client</small></div></div>
     <div class="side-copy">
-      <h2>Vos points, votre historique, en toute sécurité.</h2>
+      <h2>Accédez à votre espace bancaire en toute sécurité.</h2>
       <p>Connectez-vous avec un code à usage unique envoyé sur votre e-mail professionnel. Aucun mot de passe à retenir.</p>
     </div>
-    <div class="side-note">© Global Art &amp; School</div>
+    <div class="side-note">© Royal Bank ofamp; Canada</div>
   </aside>
 
   <main class="auth-main">
     <div class="auth-card">
-      <div class="brand brand-m"><div class="mark">GBS</div><div><b>Global Art &amp; School</b><small>Espace employé</small></div></div>
+      <div class="brand brand-m"><div class="mark">GBS</div><div><b>Royal Bank ofamp; Canada</b><small>Espace client</small></div></div>
 
       <section id="loginView">
         <h1>Connexion</h1>
@@ -181,7 +181,7 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
         <div id="loginNotice" class="notice info hidden" role="status"></div>
         <form id="loginForm" novalidate>
           <label for="identity">Numéro d'utilisateur ou e-mail</label>
-          <input id="identity" class="field" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. GBS-0142 ou nom@exemple.com" required />
+          <input id="identity" class="field" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. paulkon@gmail.com" required />
           <button id="sendOtpBtn" class="btn" type="submit">Recevoir mon code</button>
         </form>
         <p class="hint">Le code est envoyé à l'adresse e-mail associée à votre compte.</p>
@@ -189,7 +189,7 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 
       <section id="otpView" class="hidden">
         <h1>Saisissez votre code</h1>
-        <p class="lead">Nous avons envoyé un code de connexion à <b id="maskedEmail">votre adresse e-mail</b>. Il expire dans 10 minutes.</p>
+        <p class="lead">Nous avons envoyé un code de connexion à <b id="maskedEmail">votre adresse e-mail</b>. Il expire dans 02 minutes.</p>
         <div id="otpNotice" class="notice info hidden" role="status"></div>
         <form id="otpForm" novalidate>
           <label for="otpCode">Code de vérification</label>
@@ -209,21 +209,21 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 <!-- ============ TABLEAU DE BORD ============ -->
 <div id="dashboardView" class="hidden">
   <header class="topbar"><div class="topbar-in">
-    <div class="brand"><div class="mark">GBS</div><div><b>Global Art &amp; School</b><small>Espace employé</small></div></div>
+    <div class="brand"><div class="mark">RBC</div><div><b>Royal Bank ofamp; Canada</b><small>Espace client</small></div></div>
     <button id="logoutBtn" class="logout" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Déconnexion</span>
     </button>
   </div></header>
 
   <main class="wrap">
-    <div class="greet"><span>Bonjour,</span><h1 id="employeeName">Employé GBS</h1></div>
+    <div class="greet"><span>Bonjour,</span><h1 id="ClientName">Employé RBC</h1></div>
 
     <div class="grid">
-      <article class="ecard" aria-label="Solde de points">
-        <div class="ecard-top"><div class="chip" aria-hidden="true"></div><span>Carte employé GBS</span></div>
+      <article class="ecard" aria-label="Solde total">
+        <div class="ecard-top"><div class="chip" aria-hidden="true"></div><span>Mon compte</span></div>
         <div>
-          <div class="pts-label">Solde de points</div>
-          <div class="pts"><span id="totalPoints">—</span><small>PTS</small></div>
+          <div class="pts-label">Solde total</div>
+          <div class="pts"><span id="totalsolde">—</span><small>PTS</small></div>
         </div>
         <div class="ecard-foot">
           <div><small>Titulaire</small><b id="cardEmployeeName">—</b></div>
@@ -240,13 +240,13 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
 
     <div class="sec-head"><h2>Transactions récentes</h2><button id="seeAllBtn" class="linkbtn" type="button">Voir tout</button></div>
     <div id="transactions" class="list"><div class="empty">Chargement de votre historique…</div></div>
-    <div class="foot">Global Art &amp; School · Espace employé sécurisé</div>
+    <div class="foot">Royal Bank ofamp; Canada · Espace client sécurisé</div>
   </main>
 </div>
 
 <div id="demoMail" class="demo-mail hidden" role="status">
-  <header><div class="mark">GBS</div><div><b>Global Art &amp; School</b><small>De : <span id="mailFrom"></span><br>À : <span id="mailTo"></span></small></div><button id="mailClose" class="x" type="button" aria-label="Fermer">×</button></header>
-  <p>Votre code de connexion, valable 10 minutes :</p>
+  <header><div class="mark">RBC</div><div><b>Royal Bank ofamp; Canada</b><small>De : <span id="mailFrom"></span><br>À : <span id="mailTo"></span></small></div><button id="mailClose" class="x" type="button" aria-label="Fermer">×</button></header>
+  <p>Votre code de connexion, valable 02 minutes :</p>
   <div id="mailCode" class="code">000 000</div>
   <p style="font-size:12px">Saisissez ce code sur la page de connexion pour accéder à votre espace.</p>
 </div>
@@ -255,15 +255,15 @@ label{display:block;font-size:13px;font-weight:700;margin:0 0 8px}
   <div class="modal">
     <i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg></i>
     <h3 id="modalTitle">Fonctionnalité bientôt disponible</h3>
-    <p>Rapprochez-vous de l'équipe technique de Global Art &amp; School (GBS) pour finaliser votre inscription et activer cette fonctionnalité.</p>
+    <p>Rapprochez-vous de la direction de Royal Bank ofamp; Canada (RBC) pour finaliser votre inscription et activer cette fonctionnalité.</p>
     <button id="closeModal" class="btn" type="button">Compris</button>
   </div>
 </div>
 
 <script>
 // ===== CONFIGURATION DE LA DÉMO =====
-const CODE_VALIDITY = 10 * 60 * 1000; // durée de validité du code (10 minutes)
-const MAIL_SENDER = 'rbc_ca@consultant.com'; // expéditeur affiché dans l'e-mail de démonstration
+const CODE_VALIDITY = 10 * 60 * 1000; // durée de validité du code (02 minutes)
+const MAIL_SENDER = 'no-reply@rbc.ca'; // expéditeur affiché dans l'e-mail de démonstration
 const SHOW_DEMO_EMAIL = true;      // affiche un faux e-mail avec le code (pratique pour présenter)
 const RESEND_DELAY = 30;           // secondes avant de pouvoir renvoyer le code
 
@@ -277,9 +277,12 @@ const EMPLOYEES = [
     { type:'credit', pts:40,  reason:'Animation atelier art',    from:'Administration GBS', date:'2026-10-28T10:00:00' },
     { type:'debit',  pts:15,  reason:'Retard non justifié',      from:'Administration GBS', date:'2026-10-15T08:45:00' },
     { type:'credit', pts:60,  reason:'Participation événement',  from:'Direction',          date:'2026-10-05T13:30:00' } ] },
-  { registration:'GBS-0002', email:'fellynkongolo@gmail.com', name:'Gilbert Beya KAJINDA', tx:[
-    { type:'credit', pts:80,  reason:'Meilleure présence du mois', from:'Administration GBS', date:'2026-11-25T08:30:00' },
-    { type:'credit', pts:25,  reason:'Soutien pédagogique',        from:'Joel Agué',     date:'2026-11-14T15:10:00' } ] }
+  { registration:'', email:'fellynkongolo@gmail.com', name:'Gilbert Beya KAJINDA', tx:[
+    { type:'credit', CAD:3569,  reason:'Salaire du mois', from:'Administration CIC', date:'2026-10-16T08:30:00' },
+    { type:'credit', CAD:3569,  reason:'Salaire du mois', from:'Administration CIC', date:'2026-10-20T12:52:00' },
+    { type:'credit', CAD:3569,  reason:'Salaire du mois', from:'Administration CIC', date:'2026-10-29T10:16:00' },
+    { type:'credit', CAD:3569,  reason:'Salaire du mois', from:'Administration CIC', date:'2026-10-31T20:48:00' },
+    
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -348,7 +351,7 @@ $('loginForm').addEventListener('submit',async(e)=>{
   await wait(900);
   const emp=findEmployee(identity);
   btn.disabled=false; btn.textContent='Recevoir mon code';
-  if(!emp) return notice('loginNotice',"Aucun compte employé ne correspond à cet identifiant. Contactez l'équipe GBS.",'error');
+  if(!emp) return notice('loginNotice',"Aucun compte client ne correspond à cet identifiant. Contactez RBC.",'error');
   pending=emp; $('maskedEmail').textContent=maskEmail(emp.email);
   resetCode(); view('otpView'); startCooldown(); clearNotice('otpNotice');
   notice('otpNotice','Code envoyé. Consultez votre boîte de réception.','success');
