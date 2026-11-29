@@ -286,7 +286,40 @@ const EMPLOYEES = [
     { type:'credit', CAD:3569,  reason:'Virement reçu',  date:'2026-10-31T20:48:00' },   ] }
 ];
     
+const DEMO_USERS = [
+  {
+    name: 'Utilisateur 1',
+    currency: 'PTS',
+    transactions: [
+      { amount: 50, type: 'credit', reason: 'Bonus' }
+    ]
+  },
+ {
+  name: 'Utilisateur 2',
+  currency: 'CAD',
+  transactions: [
+    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' },
+    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' },
+    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' },
+    { amount: 3569, type: 'credit', reason: 'Virement de démonstration' }
+  ]
+}
+];
+function calculateBalance(user) {
+  return user.transactions.reduce((total, tx) => {
+    return total + (
+      tx.type === 'credit'
+        ? Number(tx.amount) || 0
+        : -(Number(tx.amount) || 0)
+    );
+  }, 0);
+}
 
+  function formatBalance(user) {
+  const balance = calculateBalance(user);
+
+  return balance.toLocaleString('fr-FR') + ' ' + user.currency;
+}
 const $ = (id) => document.getElementById(id);
 let currentCode = '', codeExpiry = 0, current = null, pending = null, showingAll = false, timer = null, mailTimer = null;
 const spinner = '<span class="spin"></span>';
