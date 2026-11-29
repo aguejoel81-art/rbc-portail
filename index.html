@@ -391,10 +391,23 @@ $('backToLogin').addEventListener('click',()=>{ clearInterval(timer); resetCode(
 
 /* ---------- Tableau de bord ---------- */
 function openDashboard(emp){
-  current=emp; showingAll=false;
-const total = calculateTotal(emp.tx);  $('employeeName').textContent=emp.name; $('cardEmployeeName').textContent=emp.name;
+  current=emp;
+  showingAll=false;
+
+  const isCAD = emp.currency === 'CAD';
+
+  const total = isCAD
+    ? emp.tx.reduce((sum, tx) => sum + (Number(tx.CAD) || 0), 0)
+    : calculateTotal(emp.tx);
+
+  $('employeeName').textContent=emp.name;
+  $('cardEmployeeName').textContent=emp.name;
   $('totalPoints').textContent=total.toLocaleString('fr-FR');
-  renderTx(); view('dashboardView');
+  $('currencyLabel').textContent=isCAD ? 'CAD' : 'PTS';
+
+  renderTx();
+  view('dashboardView');
+}
 }
 function renderTx(){
   const all=[...current.tx].sort((a,b)=>new Date(b.date)-new Date(a.date));
